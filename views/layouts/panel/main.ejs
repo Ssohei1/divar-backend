@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fa">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>دیوار</title>
+    <link rel="shortcut icon" type="image/png" href="/assets/images/logos/divar.svg" />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+    <link rel="stylesheet" href="/dist/css/mapp.min.css" />
+    <link rel="stylesheet" href="/dist/css/fa/style.css" />
+</head>
+
+<body>
+    <!--  Body Wrapper -->
+    <div class="page-wrapper" id="main-wrapper" data-layout="vertical" data-navbarbg="skin6" data-sidebartype="full"
+        data-sidebar-position="fixed" data-header-position="fixed">
+        <!-- Sidebar Start -->
+        <%-include("./sidebar.ejs")%>
+            <!--  Sidebar End -->
+            <!--  Main wrapper -->
+            <div class="body-wrapper">
+                <!--  Header Start -->
+                <%-include("./header.ejs")%>
+                    <!--  Header End -->
+                    <div class="container-fluid">
+                        <!--  Row 1 -->
+                        <%-body%>
+                    </div>
+            </div>
+    </div>
+    <!-- <script
+      type="text/javascript"
+      src="https://cdn.map.ir/web-sdk/1.4.2/js/jquery-3.2.1.min.js"></script> -->
+    <!-- <script src="/assets/libs/jquery/dist/jquery.min.js"></script> -->
+    <script type="text/javascript" src="/dist/js/jquery-3.2.1.min.js"></script>
+    <script type="text/javascript" src="/dist/js/mapp.env.js"></script>
+    <script type="text/javascript" src="/dist/js/mapp.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            const app = new Mapp({
+                element: "#map-element",
+                presets: {
+                    latlng: {
+                        lat: 35,
+                        lng: 51,
+                    },
+                    zoom: 5,
+                },
+                apiKey:
+                    "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6ImIwZDdmNzA3ZmQ2NzAzMjI1ZWY2MTg5YTcxZjFiNzg0ZjhkMWE2ZTg1OGIxNzkzMDg1ZjE4YjNkMmQzNmU1YThjNmExZTdhYjc3ZGViYWI4In0.eyJhdWQiOiIzMzYxOCIsImp0aSI6ImIwZDdmNzA3ZmQ2NzAzMjI1ZWY2MTg5YTcxZjFiNzg0ZjhkMWE2ZTg1OGIxNzkzMDg1ZjE4YjNkMmQzNmU1YThjNmExZTdhYjc3ZGViYWI4IiwiaWF0IjoxNzUzOTczNDUzLCJuYmYiOjE3NTM5NzM0NTMsImV4cCI6MTc1NjU2NTQ1Mywic3ViIjoiIiwic2NvcGVzIjpbImJhc2ljIl19.PcR_mmvdtOg_ecx4QVpiVtBXvmergOCI77qbgy7BwTbvytTSmswjkJcyUk0ekVjPEk4axlXaURNJ3iC-YN7HGo3itaIScUT5tsdFiR_PJXWm0ScX0GjhS-iYnvGkpiONezPMHczBeDQudVW8SA5OfFWnLKwZOUstdEegE9KQM9BpGRPY9L4mpFb2ACafMupk2zIH424a0LWp54CXRRBfWNBBb8XqxAtKSIjhIqH7AguKWHs8j00szsXajBmeZVanL8o7VCZLkLqdkkF7Z3jJ_rWhJ3u4xxTF3fyCayvYbviuEPdQikFKKCN33fsfSbI-X-w8bPoLSwqnCMiDF8o7NA",
+                gestureHandling: true,
+                gestureHandlingOptions: {
+                    duration: 1200,
+                    text: {
+                        touch: "نقشه را با دو انگشت حرکت دهید",
+                        scroll: "برای بزرگنمایی نقشه از ctrl + scroll  استفاده کنید",
+                        scrollMac:
+                            "برای بزرگنمایی نقشه از \u2318  + scroll  استفاده کنید",
+                    },
+                },
+            });
+            app.addLayers();
+            app.map.on("click", function (e) {
+                app.addMarker({
+                    name: "advanced-marker",
+                    latlng: {
+                        lat: e.latlng.lat,
+                        lng: e.latlng.lng,
+                    },
+                    icon: app.icons.red,
+                    popup: false,
+                });
+                let { lat, lng } = e.latlng;
+                console.log(lat,lng);
+                
+                document.getElementById("lat").value = lat;
+                document.getElementById("lng").value = lng;
+            });
+        });
+    </script>
+    <script src="/assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/assets/js/sidebarmenu.js"></script>
+    <script src="/assets/js/app.min.js"></script>
+    <script src="/assets/libs/apexcharts/dist/apexcharts.min.js"></script>
+    <script src="/assets/libs/simplebar/dist/simplebar.js"></script>
+    <script src="/assets/js/dashboard.js"></script>
+</body>
+
+</html>
